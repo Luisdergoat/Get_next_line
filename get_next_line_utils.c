@@ -1,14 +1,14 @@
-/******************************************************************************/
+/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lunsold <lunsold@student.42.fr>            +#+  +:+       +#+        */
+/*   By: lunsold <lunsold@student.42heilbronn.de>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/04 15:28:36 by lunsold           #+#    #+#             */
-/*   Updated: 2025/11/06 14:45:41 by lunsold          ###   ########.fr       */
+/*   Created: 2025/11/10 22:21:23 by lunsold           #+#    #+#             */
+/*   Updated: 2025/11/13 18:09:04 by lunsold          ###   ########.fr       */
 /*                                                                            */
-/******************************************************************************/
+/* ************************************************************************** */
 
 #include "get_next_line.h"
 
@@ -18,13 +18,13 @@ size_t	ft_strlen_gnl(char *s)
 
 	i = 0;
 	if (!s)
-		return (NULL);
+		return (0);
 	while (s[i] != '\0')
 		i++;
 	return (i);
 }
 
-char	*ft_strjoin_gnl(char const *s1, char const *s2)
+char	*ft_strjoin_gnl(char *s1, char *s2)
 {
 	int		i;
 	int		j;
@@ -32,9 +32,9 @@ char	*ft_strjoin_gnl(char const *s1, char const *s2)
 
 	i = 0;
 	j = 0;
-	str = malloc((ft_strlen(s1) + ft_strlen(s2) + 1) * sizeof(char));
-	if (!str)
-		return (NULL);
+	str = malloc((ft_strlen_gnl(s1) + ft_strlen_gnl(s2) + 1) * sizeof(char));
+	if (!str || !s1 || !s2)
+		return (free(str), NULL);
 	while (s1[j] != '\0')
 	{
 		str[i] = s1[j];
@@ -52,7 +52,7 @@ char	*ft_strjoin_gnl(char const *s1, char const *s2)
 	return (str);
 }
 
-char	*ft_substr_gnl(char const *s, unsigned int start, size_t len)
+char	*ft_substr_gnl(char *s, unsigned int start, size_t len)
 {
 	char	*sub_str;
 	size_t	i;
@@ -61,7 +61,7 @@ char	*ft_substr_gnl(char const *s, unsigned int start, size_t len)
 	i = 0;
 	if (s == NULL)
 		return (NULL);
-	s_len = ft_strlen(s);
+	s_len = ft_strlen_gnl(s);
 	if (start >= s_len)
 	{
 		sub_str = (char *)malloc(sizeof(char) * (1));
@@ -79,4 +79,35 @@ char	*ft_substr_gnl(char const *s, unsigned int start, size_t len)
 		sub_str[i++] = s[start++];
 	sub_str[i] = '\0';
 	return (sub_str);
+}
+
+char *ft_strlcpy_gnl(char *dest, const char *src, size_t n)
+{
+	size_t	i;
+
+	i = 0;
+	if (!dest && !src)
+		return (NULL);
+	while (i < n && src[i] != '\0')
+	{
+		dest[i] = src[i];
+		i++;
+	}
+	while (i < n)
+	{
+		dest[i] = '\0';
+		i++;
+	}
+	return (dest);
+}
+char *empty_buffer(char *buffer, int i)
+{
+	ft_strlcpy_gnl(buffer, &buffer[i + 1], BUFFER_SIZE - i);
+	i = BUFFER_SIZE - i;
+	while (i < BUFFER_SIZE)
+	{
+		buffer[i] = '\0';
+		i++;
+	}
+	return buffer;
 }

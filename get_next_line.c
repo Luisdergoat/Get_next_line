@@ -1,14 +1,14 @@
-/******************************************************************************/
+/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lunsold <lunsold@student.42.fr>            +#+  +:+       +#+        */
+/*   By: lunsold <lunsold@student.42heilbronn.de>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/04 15:28:00 by lunsold           #+#    #+#             */
-/*   Updated: 2025/11/06 14:45:42 by lunsold          ###   ########.fr       */
+/*   Created: 2025/11/10 22:21:10 by lunsold           #+#    #+#             */
+/*   Updated: 2025/11/13 19:04:49 by lunsold          ###   ########.fr       */
 /*                                                                            */
-/******************************************************************************/
+/* ************************************************************************** */
 
 #include "get_next_line.h"
 
@@ -38,14 +38,66 @@ int	build_line(char **line, char *buffer)
 	return (0);
 }
 
-char	*get_next_line(int fd)
+void	update_buffer(char *buffer)
 {
-	static char	BUFFER[BUFFER_SIZE + 1];
-	int			i;
-	char		*s1;
-	char		*s2;
+	int	i;
+	int	j;
 
 	i = 0;
-	if (fd == -1)
-		return (NULL);
+	j = 0;
+	while (buffer[i] != '\0' && buffer[i] != '\n')
+		i++;
+	if (buffer[i] == '\n')
+		i++;
+	buffer = empty_buffer(buffer, i);
+	while (buffer[i] != '\0')
+	{
+		buffer[j] = buffer[i];
+		i++;
+		j++;
+	}
+	buffer[j] = '\0';
 }
+
+char	*get_next_line(int fd)
+{
+	static char	buffer[BUFFER_SIZE + 1];
+	char		*line;
+	int			lread;
+	int			ready;
+
+	line = NULL;
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
+	while (1)
+	{
+		if (buffer[0] == '\0')
+		{
+			lread = read(fd, buffer, BUFFER_SIZE);
+			if (lread == -1)
+				return (free(line),NULL);
+			// if (lread == 0)
+				return (line);
+		}
+		ready = build_line(&line, buffer);
+		printf("\n printed Buffer: %s", buffer);
+		update_buffer(buffer);
+
+		if (ready == 1)
+			return (line);
+		if (ready == -1)
+			return (NULL);
+	}
+}
+// #include <fcntl.h>
+
+// int main(void)
+// {
+// 	int fd;
+// 	char *str;
+
+// 	fd = open("test.txt", O_RDONLY);
+// 	str = get_next_line(fd);
+// 	printf("Printed file kake; %s", str);
+// 	return 0;
+// }

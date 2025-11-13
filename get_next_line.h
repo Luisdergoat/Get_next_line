@@ -1,20 +1,20 @@
-/******************************************************************************/
+/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   get_next_line.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lunsold <lunsold@student.42.fr>            +#+  +:+       +#+        */
+/*   By: lunsold <lunsold@student.42heilbronn.de>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/04 15:28:57 by lunsold           #+#    #+#             */
-/*   Updated: 2025/11/06 14:45:44 by lunsold          ###   ########.fr       */
+/*   Created: 2025/11/10 22:21:03 by lunsold           #+#    #+#             */
+/*   Updated: 2025/11/13 18:05:56 by lunsold          ###   ########.fr       */
 /*                                                                            */
-/******************************************************************************/
+/* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE
+#  define BUFFER_SIZE 3
 # endif
 
 # include <stdarg.h>
@@ -24,8 +24,9 @@
 # include <unistd.h>
 
 char	*get_next_line(int fd);
-char	*ft_substr_gnl(char const *s, unsigned int start, size_t len);
-char	*ft_strjoin_gnl(char const *s1, char const *s2);
+char	*ft_substr_gnl(char *s, unsigned int start, size_t len);
+char	*ft_strjoin_gnl(char *s1, char *s2);
 size_t	ft_strlen_gnl(char *s);
+char *empty_buffer(char *buffer, int i);
 
 #endif
