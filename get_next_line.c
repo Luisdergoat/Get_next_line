@@ -6,7 +6,7 @@
 /*   By: lunsold <lunsold@student.42heilbronn.de>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 22:21:10 by lunsold           #+#    #+#             */
-/*   Updated: 2025/11/13 19:04:49 by lunsold          ###   ########.fr       */
+/*   Updated: 2025/11/17 19:40:51 by lunsold          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,16 +23,12 @@ int	build_line(char **line, char *buffer)
 	if (temp == NULL)
 		return (-1);
 	*line = temp;
-	if (line == NULL)
+	if (*line == NULL)
 		return (-1);
 	while ((*line)[i] != '\0')
 	{
-		if ((*line)[i] != '\0')
-		{
-			if ((*line)[i + 1] != '\0')
-				*line[i + 1] = '\0';
+		if ((*line)[i] == '\n')
 			return (1);
-		}
 		i++;
 	}
 	return (0);
@@ -48,15 +44,21 @@ void	update_buffer(char *buffer)
 	while (buffer[i] != '\0' && buffer[i] != '\n')
 		i++;
 	if (buffer[i] == '\n')
-		i++;
-	buffer = empty_buffer(buffer, i);
-	while (buffer[i] != '\0')
 	{
-		buffer[j] = buffer[i];
 		i++;
-		j++;
+		while (buffer[i])
+			buffer[j++] = buffer[i++];
 	}
-	buffer[j] = '\0';
+	while (j < BUFFER_SIZE)
+		buffer[j++] = '\0';
+}
+
+char	*test(char *line)
+{
+	if (line && line[0] != '\0')
+		return (line);
+	free(line);
+	return (NULL);
 }
 
 char	*get_next_line(int fd)
@@ -74,15 +76,13 @@ char	*get_next_line(int fd)
 		if (buffer[0] == '\0')
 		{
 			lread = read(fd, buffer, BUFFER_SIZE);
-			if (lread == -1)
-				return (free(line),NULL);
-			// if (lread == 0)
-				return (line);
+			if (lread < 0)
+				return (free(line), NULL);
+			if (lread == 0)
+				return (test(line));
 		}
 		ready = build_line(&line, buffer);
-		printf("\n printed Buffer: %s", buffer);
 		update_buffer(buffer);
-
 		if (ready == 1)
 			return (line);
 		if (ready == -1)
@@ -91,13 +91,13 @@ char	*get_next_line(int fd)
 }
 // #include <fcntl.h>
 
-// int main(void)
+// int	main(void)
 // {
-// 	int fd;
-// 	char *str;
+// 	int		fd;
+// 	char	*str;
 
 // 	fd = open("test.txt", O_RDONLY);
 // 	str = get_next_line(fd);
 // 	printf("Printed file kake; %s", str);
-// 	return 0;
+// 	return (0);
 // }

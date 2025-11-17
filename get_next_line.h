@@ -6,7 +6,7 @@
 /*   By: lunsold <lunsold@student.42heilbronn.de>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 22:21:03 by lunsold           #+#    #+#             */
-/*   Updated: 2025/11/13 18:05:56 by lunsold          ###   ########.fr       */
+/*   Updated: 2025/11/17 19:15:44 by lunsold          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,10 @@
 # include <unistd.h>
 
 char	*get_next_line(int fd);
-char	*ft_substr_gnl(char *s, unsigned int start, size_t len);
 char	*ft_strjoin_gnl(char *s1, char *s2);
 size_t	ft_strlen_gnl(char *s);
-char *empty_buffer(char *buffer, int i);
+int		build_line(char **line, char *buffer);
+void	update_buffer(char *buffer);
+char	*lread_check(int lread, char *line);
 
 #endif
